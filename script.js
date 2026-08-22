@@ -1,6 +1,23 @@
 const hamburger = document.querySelector(".hamburger");
 const navLinks = document.querySelector(".nav-links");
 const bookingForm = document.getElementById("bookingForm");
+const revealElements = document.querySelectorAll(
+  ".reveal-right, .reveal-left, .reveal-bounce",
+);
+
+const revealObserver = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.15 },
+);
+
+revealElements.forEach((element) => revealObserver.observe(element));
 
 if (hamburger && navLinks) {
   hamburger.addEventListener("click", () => {

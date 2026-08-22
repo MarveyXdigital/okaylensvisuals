@@ -10,9 +10,78 @@ body {
   color: white;
 }
 
-img {
+:root {
+  --btn-color: orange;
+}
+
+/* img {
   width: 100%;
   display: block;
+} */
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes softBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aboutImageFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.reveal-right,
+.reveal-left,
+.reveal-bounce {
+  opacity: 0;
+}
+
+.reveal-right.is-visible {
+  animation: slideInRight 0.8s ease-out both;
+}
+
+.reveal-left.is-visible {
+  animation: slideInLeft 0.8s ease-out both;
+}
+
+.reveal-bounce.is-visible {
+  animation: softBounce 0.9s ease-out both;
 }
 
 a {
@@ -61,7 +130,7 @@ header {
 
 .logo p {
   font-size: 14px;
-  color: #ccc;
+  color: #ffffff;
 }
 
 .nav-links {
@@ -76,11 +145,11 @@ header {
 }
 
 .nav-links a:hover {
-  color: #f5a300;
+  color: var(--btn-color);
 }
 
 .btn {
-  background: #f5a300;
+  background: var(--btn-color);
   color: black;
   padding: 14px 30px;
   border-radius: 10px;
@@ -103,6 +172,23 @@ header {
   width: 28px;
   height: 3px;
   background: white;
+  transition:
+    transform 0.3s ease,
+    opacity 0.2s ease,
+    background-color 0.3s ease;
+  transform-origin: center;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
 }
 
 /*=========================
@@ -126,6 +212,7 @@ HERO
 
 .hero-image img {
   max-width: 500px;
+  border-radius: 20px;
 }
 
 .hero-content {
@@ -133,7 +220,7 @@ HERO
 }
 
 .tagline {
-  color: #f5a300;
+  color: var(--btn-color);
   font-weight: 600;
   letter-spacing: 1px;
   margin-bottom: 15px;
@@ -170,7 +257,7 @@ HERO
 .hero-buttons .booking-btn {
   width: auto;
   padding: 14px 30px;
-  background: #f5a300;
+  background: var(--btn-color);
   color: white;
 }
 
@@ -215,6 +302,34 @@ ABOUT SECTION
   width: 100%;
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  animation: aboutImageFloat 4s ease-in-out infinite;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.about-image img:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 16px 36px rgba(245, 163, 0, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-right,
+  .reveal-left,
+  .reveal-bounce {
+    opacity: 1;
+  }
+
+  .reveal-right.is-visible,
+  .reveal-left.is-visible,
+  .reveal-bounce.is-visible,
+  .about-image img {
+    animation: none;
+  }
+
+  .about-image img {
+    transition: none;
+  }
 }
 
 .about-content {
@@ -222,7 +337,7 @@ ABOUT SECTION
 }
 
 .section-subtitle {
-  color: #f5a300;
+  color: var(--btn-color);
   text-transform: uppercase;
   letter-spacing: 2px;
   font-weight: 600;
@@ -356,13 +471,13 @@ GALLERY
 .service-card:hover {
   transform: translateY(-10px);
 
-  border-color: #f5a300;
+  border-color: var(--btn-color);
 }
 
 .service-card i {
   font-size: 45px;
 
-  color: #f5a300;
+  color: var(--btn-color);
 
   margin-bottom: 20px;
 }
@@ -432,9 +547,6 @@ GALLERY
   transform: translateY(-4px);
 }
 
-.instagram-btn:hover {
-  transform: translateY(-4px);
-}
 /*=========================
       TESTIMONIALS
 =========================*/
@@ -445,7 +557,7 @@ GALLERY
 
 .review-summary h3 {
   font-size: 32px;
-  color: #f5a300;
+  color: var(--btn-color);
   margin-bottom: 10px;
 }
 
@@ -491,7 +603,7 @@ GALLERY
 
 .testimonial-card:hover {
   transform: translateY(-10px);
-  border-color: #f5a300;
+  border-color: var(--btn-color);
 }
 
 .stars {
@@ -499,7 +611,7 @@ GALLERY
 }
 
 .stars i {
-  color: #f5a300;
+  color: var(--btn-color);
   margin-right: 3px;
 }
 
@@ -612,14 +724,13 @@ GALLERY
   justify-self: center;
   text-align: center;
   margin-top: 50px;
-  /* width: 50%; */
 }
 
 .instagram-btn .btn {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #e1306c;
+  background: var(--btn-color);
   color: white;
 }
 
@@ -712,7 +823,7 @@ GALLERY
 
   border-radius: 12px;
 
-  color: #f5a300;
+  color: var(--btn-color);
 
   font-size: 21px;
 }
@@ -741,7 +852,7 @@ GALLERY
 }
 
 .contact-item a:hover {
-  color: #f5a300;
+  color: var(--btn-color);
 }
 
 /* =========================
@@ -816,7 +927,7 @@ form {
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  border-color: #f5a300;
+  border-color: var(--btn-color);
 }
 
 /* SELECT */
@@ -846,7 +957,7 @@ form {
   padding: 16px;
   border: none;
   border-radius: 10px;
-  background: #f5a300;
+  background: var(--btn-color);
   color: #05070d;
   font-family: inherit;
   font-size: 16px;
@@ -878,7 +989,7 @@ form {
   overflow: hidden;
   background:
     linear-gradient(rgba(5, 7, 13, 0.75), rgba(5, 7, 13, 0.85)),
-    url("images/cta-bg.jpg") center/cover no-repeat;
+    url("images/cta.jpg") center/cover no-repeat;
 }
 
 .cta-content {
@@ -952,7 +1063,7 @@ form {
 
 .footer-logo span {
   display: block;
-  color: #f5a300;
+  color: var(--btn-color);
   font-size: 14px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -984,7 +1095,7 @@ form {
 }
 
 .footer-socials a:hover {
-  background: #f5a300;
+  background: var(--btn-color);
   color: #080b12;
 }
 
@@ -1009,7 +1120,7 @@ form {
 }
 
 .footer-column a:hover {
-  color: #f5a300;
+  color: var(--btn-color);
 }
 
 .footer-contact p {
@@ -1020,7 +1131,7 @@ form {
 }
 
 .footer-contact p i {
-  color: #f5a300;
+  color: var(--btn-color);
   width: 18px;
 }
 
@@ -1029,7 +1140,7 @@ form {
   width: max-content;
   margin-top: 10px;
   padding: 11px 20px;
-  background: #f5a300;
+  background: var(--btn-color);
   color: #080b12 !important;
   border-radius: 8px;
   font-weight: 600;
@@ -1063,7 +1174,7 @@ form {
 }
 
 .footer-bottom a:hover {
-  color: #f5a300;
+  color: var(--btn-color);
 }
 
 /*=========================
